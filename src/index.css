@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg:#eef2f3; --card:#ffffff; --ink:#14282b; --mute:#4a5f63;
+  --brand:#0f6b66; --brand2:#0b4b48; --sun:#ffc800; --line:#d3dcde; --soft:#e2f1ef;
+}
+@media (prefers-color-scheme: dark) {
+  :root { color-scheme: dark; --bg:#0e1819; --card:#16262a; --ink:#e8f1f1; --mute:#a7bcbf;
+    --brand:#4fc3bb; --brand2:#0b3a38; --line:#2b4146; --soft:#1b3438; }
+}
+:root[data-contrast='on'] {
+  --bg:#000; --card:#000; --ink:#fff; --mute:#fff; --brand:#ffd400;
+  --brand2:#000; --line:#fff; --soft:#000; --sun:#ffd400;
+}
+@layer base {
+  body { @apply bg-bg text-ink font-sans; }
+  :focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+}
+@layer components {
+  .glow {
+    background: linear-gradient(var(--card), var(--card)) padding-box,
+                linear-gradient(90deg, #0f6b66, #9ccc2e) border-box;
+    border: 2px solid transparent;
+  }
+  :root[data-contrast='on'] .glow { border-color: #fff; background: #000; }
+  .skip { @apply absolute -left-[999px] focus:left-2 focus:top-2 focus:z-50 bg-sun text-black px-3 py-2 rounded-lg; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
