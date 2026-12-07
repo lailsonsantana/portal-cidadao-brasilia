@@ -16,8 +16,12 @@ export default function News() {
               <p className="text-xl md:text-2xl font-semibold" aria-live="polite">{n.title}</p>
             </div>
           </div>
-          <button aria-label="Notícia anterior" className={arrow + ' left-3'} onClick={() => setI((i + NEWS.length - 1) % NEWS.length)}>‹</button>
-          <button aria-label="Próxima notícia" className={arrow + ' right-3'} onClick={() => setI((i + 1) % NEWS.length)}>›</button>
+          <button type="button" aria-label="Notícia anterior" className={arrow + ' left-3'} onClick={() => setI((i + NEWS.length - 1) % NEWS.length)}>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" className="mx-auto h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2"><path d="m15 18-6-6 6-6" /></svg>
+          </button>
+          <button type="button" aria-label="Próxima notícia" className={arrow + ' right-3'} onClick={() => setI((i + 1) % NEWS.length)}>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" className="mx-auto h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2"><path d="m9 18 6-6-6-6" /></svg>
+          </button>
         </div>
         <ul className="bg-card border border-line rounded-2xl divide-y divide-line">
           {NEWS.map(x => (

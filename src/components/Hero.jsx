@@ -22,8 +22,12 @@ export default function Hero({ query, setQuery, results }) {
           <label htmlFor="busca" className="sr-only">Buscar serviços</label>
           <input id="busca" value={query} onChange={e => setQuery(e.target.value)}
                  placeholder="O que você procura hoje?"
-                 className="flex-1 bg-transparent outline-none text-lg placeholder:text-mute" />
-          <button type="button" aria-label="Buscar por voz" className="grid h-11 w-11 shrink-0 place-items-center text-xl" onClick={startVoice}>🎤</button>
+                 className="flex-1 min-w-0 bg-transparent text-lg placeholder:text-mute" />
+          <button type="button" aria-label="Buscar por voz" className="grid h-11 w-11 shrink-0 place-items-center" onClick={startVoice}>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor">
+              <path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a1 1 0 1 1 2 0 7 7 0 0 1-6 6.93V21h3a1 1 0 1 1 0 2H8a1 1 0 1 1 0-2h3v-3.07A7 7 0 0 1 5 11a1 1 0 1 1 2 0 5 5 0 0 0 10 0Z" />
+            </svg>
+          </button>
         </form>
         <div aria-live="polite" className="mt-4 max-w-3xl mx-auto text-left">
           {query && (results.length ? (

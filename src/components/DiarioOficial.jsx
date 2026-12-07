@@ -7,7 +7,7 @@ export default function DiarioOficial() {
     <section aria-labelledby="diario" className="bg-card border border-line rounded-2xl p-5">
       <h2 id="diario" className="text-2xl font-semibold mb-3">Diário Oficial</h2>
       <label htmlFor="busca-diario" className="sr-only">Buscar no Diário Oficial</label>
-      <input id="busca-diario" placeholder="Faça sua busca" className="w-full bg-bg border border-line rounded-xl px-4 py-2 mb-4" />
+      <input id="busca-diario" placeholder="Faça sua busca" className="w-full bg-bg border border-mute rounded-xl px-4 py-2 mb-4" />
       <Calendar onSelect={setDate} />
       <a href="#" className="mt-4 block text-center rounded-full border border-brand text-brand py-2 hover:bg-soft">
         Ver edição de {date.toLocaleDateString('pt-BR')}

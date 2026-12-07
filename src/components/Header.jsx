@@ -30,7 +30,9 @@ export default function Header() {
             onClick={() => setOpen(o => !o)}
             className="grid place-items-center w-11 h-11 rounded-full bg-soft border border-line text-brand text-xl leading-none"
           >
-            <span aria-hidden="true">{open ? '✕' : '⋮'}</span>
+            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" className="h-6 w-6" fill="currentColor">
+              {open ? <path d="m6.7 5.3 12 12-1.4 1.4-12-12 1.4-1.4Zm12 1.4-12 12-1.4-1.4 12-12 1.4 1.4Z" /> : <path d="M12 5a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm0 5a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm0 5a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z" />}
+            </svg>
           </button>
           <span className="h-10 w-px bg-line" aria-hidden="true" />
           <a href="#" className="flex items-center gap-3" aria-label="Portal do Cidadão Expresso – início">
