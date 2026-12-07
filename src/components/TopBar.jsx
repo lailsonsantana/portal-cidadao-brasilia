@@ -1,18 +1,19 @@
-import { GOV_LINKS } from '../data/content'
-
 export default function TopBar({ a11y }) {
-  const btn = 'px-2 rounded border border-white/40'
+  const btn = 'inline-flex items-center gap-1 rounded px-2 py-1 text-brand hover:bg-soft'
   return (
-    <div className="bg-brand2 text-white text-sm">
-      <div className="max-w-6xl mx-auto px-4 py-2 flex items-center gap-4">
-        <nav aria-label="Links institucionais" className="flex gap-5 overflow-x-auto whitespace-nowrap flex-1">
-          {GOV_LINKS.map(l => <a key={l} href="#" className="py-1 hover:underline">{l}</a>)}
-        </nav>
-        <div className="flex items-center gap-2 shrink-0" role="group" aria-label="Acessibilidade">
+    <div className="bg-card border-b border-line text-sm">
+      <div className="max-w-6xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+        <p className="flex items-center gap-2 text-brand">
+          <span aria-hidden="true">🏛️</span>
+          Você está em um site oficial do Governo do Distrito Federal
+        </p>
+        <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Acessibilidade">
           <button className={btn} aria-label="Diminuir fonte" onClick={a11y.decrease}>A−</button>
           <button className={btn} aria-label="Aumentar fonte" onClick={a11y.increase}>A+</button>
-          <button className={btn} aria-pressed={a11y.contrast} onClick={a11y.toggleContrast}>◐ Alto contraste</button>
-          <a href="#" className={btn + ' hidden sm:inline'}>🤟 Libras</a>
+          <button className={btn} aria-pressed={a11y.contrast} onClick={a11y.toggleContrast}>
+            <span aria-hidden="true">◐</span> Alto contraste
+          </button>
+          <a href="#" className={btn + ' hidden sm:inline-flex'}>Mapa do site</a>
         </div>
       </div>
     </div>
