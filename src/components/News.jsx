@@ -4,7 +4,7 @@ import { NEWS } from '../data/content'
 export default function News() {
   const [i, setI] = useState(0)
   const n = NEWS[i]
-  const arrow = 'absolute top-1/3 w-10 h-10 rounded-full bg-black/60 text-white'
+  const arrow = 'absolute top-1/3 w-11 h-11 rounded-full bg-black/60 text-white'
   return (
     <section aria-labelledby="noticias" className="max-w-6xl mx-auto px-4 py-8">
       <h2 id="noticias" className="text-2xl font-semibold mb-4">Notícias</h2>

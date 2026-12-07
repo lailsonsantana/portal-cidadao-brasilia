@@ -52,7 +52,7 @@ export default function Header() {
           <ul className="max-w-6xl mx-auto px-4 py-4 grid gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
             {GOV_LINKS.map(l => (
               <li key={l}>
-                <a href="#" className="block rounded-lg px-3 py-2 text-brand hover:bg-soft hover:underline">{l}</a>
+                <a href="#" className="flex min-h-11 items-center rounded-lg px-3 py-2 text-brand hover:bg-soft hover:underline">{l}</a>
               </li>
             ))}
           </ul>

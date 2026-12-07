@@ -25,9 +25,9 @@ export default function Calendar({ onSelect }) {
   return (
     <div>
       <div className="flex items-center justify-between mb-2">
-        <button aria-label="Mês anterior" onClick={() => move(-1)} className="w-9 h-9 rounded-full bg-brand text-card">‹</button>
+        <button type="button" aria-label="Mês anterior" onClick={() => move(-1)} className="w-11 h-11 rounded-full bg-brand text-card">‹</button>
         <p className="font-semibold" aria-live="polite">{MONTHS[month]} de {year}</p>
-        <button aria-label="Próximo mês" onClick={() => move(1)} className="w-9 h-9 rounded-full bg-brand text-card">›</button>
+        <button type="button" aria-label="Próximo mês" onClick={() => move(1)} className="w-11 h-11 rounded-full bg-brand text-card">›</button>
       </div>
       <table className="w-full table-fixed text-center text-sm">
         <caption className="sr-only">Calendário: {MONTHS[month]} de {year}</caption>
@@ -44,7 +44,7 @@ export default function Calendar({ onSelect }) {
                             aria-label={`${d} de ${MONTHS[month]} de ${year}`}
                             aria-current={isToday(d) ? 'date' : undefined}
                             aria-pressed={d === selected}
-                            className={'mx-auto w-9 h-9 rounded-full ' + (d === selected ? 'bg-brand text-card font-bold' : isToday(d) ? 'border-2 border-brand' : 'hover:bg-soft')}>
+                            className={'mx-auto w-11 h-11 rounded-full ' + (d === selected ? 'bg-brand text-card font-bold' : isToday(d) ? 'border-2 border-brand' : 'hover:bg-soft')}>
                       {d}
                     </button>
                   ) : <span aria-hidden="true">&nbsp;</span>}

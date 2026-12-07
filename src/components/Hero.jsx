@@ -23,7 +23,7 @@ export default function Hero({ query, setQuery, results }) {
           <input id="busca" value={query} onChange={e => setQuery(e.target.value)}
                  placeholder="O que você procura hoje?"
                  className="flex-1 bg-transparent outline-none text-lg placeholder:text-mute" />
-          <button type="button" aria-label="Buscar por voz" className="text-xl" onClick={startVoice}>🎤</button>
+          <button type="button" aria-label="Buscar por voz" className="grid h-11 w-11 shrink-0 place-items-center text-xl" onClick={startVoice}>🎤</button>
         </form>
         <div aria-live="polite" className="mt-4 max-w-3xl mx-auto text-left">
           {query && (results.length ? (
