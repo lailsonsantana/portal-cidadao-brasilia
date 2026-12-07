@@ -16,7 +16,11 @@
 }
 @layer base {
   body { @apply bg-bg text-ink font-sans; }
-  :focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+  :focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 2px var(--card);
+  }
 }
 @layer components {
   .glow {

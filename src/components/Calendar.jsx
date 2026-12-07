@@ -10,6 +10,8 @@ export default function Calendar({ onSelect }) {
   const offset = new Date(year, month, 1).getDay()
   const total = new Date(year, month + 1, 0).getDate()
   const cells = [...Array(offset).fill(null), ...Array.from({ length: total }, (_, i) => i + 1)]
+  while (cells.length % 7 !== 0) cells.push(null)
+  const weeks = Array.from({ length: cells.length / 7 }, (_, i) => cells.slice(i * 7, i * 7 + 7))
   const isToday = d => d === today.getDate() && month === today.getMonth() && year === today.getFullYear()
 
   const move = delta => {
@@ -27,16 +29,31 @@ export default function Calendar({ onSelect }) {
         <p className="font-semibold" aria-live="polite">{MONTHS[month]} de {year}</p>
         <button aria-label="Próximo mês" onClick={() => move(1)} className="w-9 h-9 rounded-full bg-brand text-card">›</button>
       </div>
-      <div className="grid grid-cols-7 gap-y-1 text-center text-sm" role="grid" aria-label="Calendário">
-        {WEEKDAYS.map(d => <span key={d} role="columnheader" className="py-1 font-semibold text-brand">{d}</span>)}
-        {cells.map((d, i) => d ? (
-          <button key={i} onClick={() => pick(d)} aria-label={`${d} de ${MONTHS[month]}`}
-                  aria-current={isToday(d) ? 'date' : undefined}
-                  className={'mx-auto w-9 h-9 rounded-full ' + (d === selected ? 'bg-brand text-card font-bold' : isToday(d) ? 'border-2 border-brand' : 'hover:bg-soft')}>
-            {d}
-          </button>
-        ) : <span key={i} />)}
-      </div>
+      <table className="w-full table-fixed text-center text-sm">
+        <caption className="sr-only">Calendário: {MONTHS[month]} de {year}</caption>
+        <thead>
+          <tr>{WEEKDAYS.map(d => <th key={d} scope="col" className="py-1 font-semibold text-brand">{d}</th>)}</tr>
+        </thead>
+        <tbody>
+          {weeks.map((week, row) => (
+            <tr key={row}>
+              {week.map((d, column) => (
+                <td key={column} className="py-1">
+                  {d ? (
+                    <button type="button" onClick={() => pick(d)}
+                            aria-label={`${d} de ${MONTHS[month]} de ${year}`}
+                            aria-current={isToday(d) ? 'date' : undefined}
+                            aria-pressed={d === selected}
+                            className={'mx-auto w-9 h-9 rounded-full ' + (d === selected ? 'bg-brand text-card font-bold' : isToday(d) ? 'border-2 border-brand' : 'hover:bg-soft')}>
+                      {d}
+                    </button>
+                  ) : <span aria-hidden="true">&nbsp;</span>}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </div>
   )
 }

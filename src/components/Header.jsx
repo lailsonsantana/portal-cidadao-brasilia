@@ -19,7 +19,7 @@ export default function Header() {
 
   return (
     <header className="bg-card border-b border-line">
-      <div className="max-w-6xl mx-auto px-4 py-4 flex items-center justify-between gap-4">
+      <div className="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <button
             ref={menuBtn}
@@ -59,7 +59,7 @@ export default function Header() {
         </nav>
       )}
 
-      <nav aria-label="Principal" className="bg-sun">
+      <nav id="menu-principal" aria-label="Principal" tabIndex="-1" className="bg-sun">
         <ul className="max-w-6xl mx-auto px-4 flex gap-1 overflow-x-auto whitespace-nowrap text-black font-medium">
           {MAIN_NAV.map(n => <li key={n}><a href="#" className="block px-4 py-3 hover:bg-black/10">{n}</a></li>)}
         </ul>

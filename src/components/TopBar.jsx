@@ -1,21 +1,21 @@
 export default function TopBar({ a11y }) {
   const btn = 'inline-flex items-center gap-1 rounded px-2 py-1 text-brand hover:bg-soft'
   return (
-    <div className="bg-card border-b border-line text-sm">
+    <aside aria-label="Informações oficiais e controles de acessibilidade" className="bg-card border-b border-line text-sm">
       <div className="max-w-6xl mx-auto px-4 py-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-        <p className="flex items-center gap-2 text-brand">
+        <p className="flex items-center gap-2 text-ink">
           <span aria-hidden="true">🏛️</span>
           Você está em um site oficial do Governo do Distrito Federal
         </p>
         <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Acessibilidade">
-          <button className={btn} aria-label="Diminuir fonte" onClick={a11y.decrease}>A−</button>
-          <button className={btn} aria-label="Aumentar fonte" onClick={a11y.increase}>A+</button>
+          <button className={btn} aria-label="A−, diminuir fonte" onClick={a11y.decrease}>A−</button>
+          <button className={btn} aria-label="A+, aumentar fonte" onClick={a11y.increase}>A+</button>
           <button className={btn} aria-pressed={a11y.contrast} onClick={a11y.toggleContrast}>
             <span aria-hidden="true">◐</span> Alto contraste
           </button>
           <a href="#" className={btn + ' hidden sm:inline-flex'}>Mapa do site</a>
         </div>
       </div>
-    </div>
+    </aside>
   )
 }

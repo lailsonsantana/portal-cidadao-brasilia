@@ -11,21 +11,31 @@ export default function Services() {
 
   const onKeyDown = e => {
     const i = tabs.indexOf(tab)
-    if (e.key === 'ArrowRight') setTab(tabs[(i + 1) % tabs.length])
-    if (e.key === 'ArrowLeft') setTab(tabs[(i + tabs.length - 1) % tabs.length])
+    let next = i
+    if (e.key === 'ArrowRight') next = (i + 1) % tabs.length
+    else if (e.key === 'ArrowLeft') next = (i + tabs.length - 1) % tabs.length
+    else if (e.key === 'Home') next = 0
+    else if (e.key === 'End') next = tabs.length - 1
+    else return
+
+    e.preventDefault()
+    setTab(tabs[next])
+    document.getElementById('tab-' + tabs[next])?.focus()
   }
 
   return (
     <section aria-labelledby="servicos" className="lg:col-span-2">
       <h2 id="servicos" className="text-2xl font-semibold mb-4">Serviços mais procurados</h2>
-      <div role="tablist" aria-label="Perfil" onKeyDown={onKeyDown} className="flex flex-wrap gap-2 mb-4">
-        {tabs.map(t => (
-          <button key={t} role="tab" id={'tab-' + t} aria-selected={t === tab} aria-controls="painel"
-                  tabIndex={t === tab ? 0 : -1} onClick={() => setTab(t)}
-                  className={'rounded-full px-4 py-2 border ' + (t === tab ? 'bg-brand text-card border-brand' : 'bg-card border-line hover:bg-soft')}>
-            {t}
-          </button>
-        ))}
+      <div className="flex flex-wrap items-center gap-2 mb-4">
+        <div role="tablist" aria-label="Perfil" onKeyDown={onKeyDown} className="flex flex-wrap gap-2">
+          {tabs.map(t => (
+            <button key={t} role="tab" id={'tab-' + t} aria-selected={t === tab} aria-controls="painel"
+                    tabIndex={t === tab ? 0 : -1} onClick={() => setTab(t)}
+                    className={'rounded-full px-4 py-2 border ' + (t === tab ? 'bg-brand text-card border-brand' : 'bg-card border-line hover:bg-soft')}>
+              {t}
+            </button>
+          ))}
+        </div>
         <a href="#" className="ml-auto self-center text-brand underline">Ver todos os serviços</a>
       </div>
       <div role="tabpanel" id="painel" aria-labelledby={'tab-' + tab} className="grid sm:grid-cols-2 gap-4">
@@ -35,7 +45,7 @@ export default function Services() {
       <label htmlFor="filtro" className="sr-only">Filtrar serviços do perfil</label>
       <input id="filtro" value={filter} onChange={e => setFilter(e.target.value)}
              placeholder="Qual serviço você procura?"
-             className="mt-4 w-full bg-card border border-line rounded-xl px-4 py-3" />
+             className="mt-4 w-full bg-card border border-mute rounded-xl px-4 py-3" />
     </section>
   )
 }

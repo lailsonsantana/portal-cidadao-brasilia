@@ -24,7 +24,7 @@ export default function App() {
       <SkipLinks />
       <TopBar a11y={a11y} />
       <Header />
-      <main id="conteudo">
+      <main id="conteudo" tabIndex="-1">
         <Hero query={query} setQuery={setQuery} results={results} />
         <div className="max-w-6xl mx-auto px-4 py-8 grid lg:grid-cols-3 gap-8">
           <Services />

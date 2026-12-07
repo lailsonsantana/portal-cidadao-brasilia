@@ -9,7 +9,7 @@ export default function News() {
     <section aria-labelledby="noticias" className="max-w-6xl mx-auto px-4 py-8">
       <h2 id="noticias" className="text-2xl font-semibold mb-4">Notícias</h2>
       <div className="grid lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 relative rounded-2xl overflow-hidden" aria-roledescription="carrossel">
+        <div role="group" aria-label="Notícias em destaque" aria-roledescription="carrossel" className="lg:col-span-2 relative rounded-2xl overflow-hidden">
           <div className={'h-64 md:h-80 flex items-end bg-gradient-to-br ' + n.gradient}>
             <div className="w-full bg-black/55 text-white p-5">
               <p className="text-sm opacity-80">{n.date}</p>
