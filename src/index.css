@@ -27,4 +27,12 @@
   :root[data-contrast='on'] .glow { border-color: #fff; background: #000; }
   .skip { @apply absolute -left-[999px] focus:left-2 focus:top-2 focus:z-50 bg-sun text-black px-3 py-2 rounded-lg; }
 }
+.vlibras-widget [vw-access-button],
+.vlibras-widget .vw-access-button {
+  left: 0 !important;
+  right: auto !important;
+  top: 50% !important;
+  bottom: auto !important;
+  transform: translateY(-50%);
+}
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

@@ -10,6 +10,7 @@ import DiarioOficial from './components/DiarioOficial'
 import News from './components/News'
 import Conheca from './components/Conheca'
 import Footer from './components/Footer'
+import VLibras from './components/VLibras'
 
 export default function App() {
   const a11y = useAccessibility()
@@ -33,6 +34,7 @@ export default function App() {
         <Conheca />
       </main>
       <Footer />
+      <VLibras />
     </>
   )
 }
