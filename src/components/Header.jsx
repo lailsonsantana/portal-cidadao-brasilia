@@ -38,7 +38,7 @@ export default function Header() {
           <a href="#" className="flex items-center gap-3" aria-label="Portal do Cidadão Expresso – início">
             <span className="grid place-items-center w-11 h-11 rounded-xl bg-brand text-card text-xl font-bold" aria-hidden="true">e</span>
             <span className="leading-tight">
-              <span className="block text-xl font-bold text-brand">expresso</span>
+              <span className="block text-xl font-bold text-brand">Brasília</span>
               <span className="block text-xs text-mute">Governo do Distrito Federal</span>
             </span>
           </a>
