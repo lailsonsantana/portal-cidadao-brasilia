@@ -13,7 +13,7 @@ export default function useAccessibility() {
 
   return {
     font, contrast,
-    increase: () => setFont(f => Math.min(150, f + 12.5)),
+    increase: () => setFont(f => Math.min(200, f + 12.5)),
     decrease: () => setFont(f => Math.max(87.5, f - 12.5)),
     toggleContrast: () => setContrast(c => !c),
   }

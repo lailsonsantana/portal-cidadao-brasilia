@@ -7,7 +7,7 @@ export default function TopBar({ a11y }) {
           <span aria-hidden="true">🏛️</span>
           Você está em um site oficial do Governo do Distrito Federal
         </p>
-        <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Acessibilidade">
+        <div id="acessibilidade" tabIndex="-1" className="flex flex-wrap items-center gap-1" role="group" aria-label="Acessibilidade">
           <button className={btn} aria-label="A−, diminuir fonte" onClick={a11y.decrease}>A−</button>
           <button className={btn} aria-label="A+, aumentar fonte" onClick={a11y.increase}>A+</button>
           <button className={btn} aria-pressed={a11y.contrast} onClick={a11y.toggleContrast}>

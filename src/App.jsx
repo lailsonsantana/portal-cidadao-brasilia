@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { HashRouter, Route, Routes, useLocation } from 'react-router-dom'
 import { SERVICES } from './data/content'
 import useAccessibility from './hooks/useAccessibility'
 import SkipLinks from './components/SkipLinks'
@@ -11,9 +12,42 @@ import News from './components/News'
 import Conheca from './components/Conheca'
 import Footer from './components/Footer'
 import VLibras from './components/VLibras'
+import Layout from './components/Layout'
+import NotFound from './components/NotFound'
+import GovernmentPage from './pages/GovernmentPage'
+import StatePage from './pages/StatePage'
 
-export default function App() {
-  const a11y = useAccessibility()
+function RouteEffects() {
+  const { pathname, hash } = useLocation()
+  const previousLocation = useRef(null)
+
+  useEffect(() => {
+    const title = {
+      '/': 'Portal do Cidadão Expresso',
+      '/sobre-o-governo': 'Sobre o Governo',
+      '/sobre-o-estado': 'Sobre o Estado',
+    }[pathname] || 'Página não encontrada'
+    document.title = `${title}${pathname === '/' ? '' : ' | Portal do Cidadão Expresso'}`
+
+    const previous = previousLocation.current
+    previousLocation.current = { pathname, hash }
+    if (previous && previous.pathname !== pathname) {
+      const main = document.querySelector('#conteudo')
+      const heading = main?.querySelector('h1')
+      if (heading?.hasAttribute('tabindex')) heading.focus({ preventScroll: true })
+      else main?.focus({ preventScroll: true })
+      const target = hash ? document.getElementById(hash.slice(1)) : null
+      if (target) target.scrollIntoView({ behavior: 'auto' })
+      else window.scrollTo({ top: 0, behavior: 'auto' })
+    } else if (hash && (!previous || previous.hash !== hash)) {
+      document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'auto' })
+    }
+  }, [pathname, hash])
+
+  return null
+}
+
+function HomePage({ a11y }) {
   const [query, setQuery] = useState('')
   const results = useMemo(
     () => Object.values(SERVICES).flat().filter(([, n]) => n.toLowerCase().includes(query.toLowerCase())),
@@ -36,5 +70,23 @@ export default function App() {
       <Footer />
       <VLibras />
     </>
+  )
+}
+
+export default function App() {
+  const a11y = useAccessibility()
+
+  return (
+    <HashRouter>
+      <RouteEffects />
+      <Routes>
+        <Route path="/" element={<HomePage a11y={a11y} />} />
+        <Route element={<Layout a11y={a11y} />}>
+          <Route path="/sobre-o-governo" element={<GovernmentPage />} />
+          <Route path="/sobre-o-estado" element={<StatePage />} />
+          <Route path="*" element={<NotFound />} />
+        </Route>
+      </Routes>
+    </HashRouter>
   )
 }

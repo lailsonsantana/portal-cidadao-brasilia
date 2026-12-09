@@ -1,9 +1,11 @@
+import { Link } from 'react-router-dom'
+
 export default function SkipLinks() {
   return (
     <>
-      <a className="skip" href="#conteudo" accessKey="1">Ir para o conteúdo</a>
-      <a className="skip" href="#busca">Ir para a busca</a>
-      <a className="skip" href="#menu-principal" accessKey="2">Ir para o menu principal</a>
+      <Link className="skip" to="#conteudo" accessKey="1">Ir para o conteúdo</Link>
+      <Link className="skip" to="#busca">Ir para a busca</Link>
+      <Link className="skip" to="#menu-principal" accessKey="2">Ir para o menu principal</Link>
     </>
   )
 }

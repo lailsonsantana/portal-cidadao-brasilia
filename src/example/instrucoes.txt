@@ -1,0 +1,50 @@
+# TAREFA
+Implemente as páginas **Sobre o Governo** e **Sobre o Estado** como redesign das originais, **resolvendo os problemas listados na análise**.
+A analise está no arquivo example/analise heurística Nielsen.txt ; também nessa pasta tem as duas imagens utilizadas para fazer essa analise Para cada problema, aplique uma correção concreta e rastreável.
+
+## Requisitos funcionais
+1. **Roteamento:** adicione `react-router-dom` com `HashRouter` (funciona sem configuração de servidor). Rotas: `/` (home atual), `/sobre-o-governo`, `/sobre-o-estado`, e uma rota `*` com página 404 amigável (mensagem clara, link para início e busca).
+2. **Navegação:**
+   - Transforme `MAIN_NAV` e `GOV_LINKS` em itens com `{ label, to }` e use `<NavLink>`.
+   - O item da página atual deve ter destaque visual **e** `aria-current="page"`.
+   - Ao trocar de rota: rolar ao topo, mover o foco para o `h1` (ou `main`) e atualizar `document.title`.
+3. **Layout compartilhado:** crie um `Layout` (TopBar, Header, `<Outlet/>`, Footer, SkipLinks, `useAccessibility`) para as páginas não duplicarem estrutura. A home deve continuar idêntica.
+4. **Em cada página interna:**
+   - Breadcrumb acessível (`nav aria-label="Você está aqui"`, `ol`, `aria-current` no último item).
+   - `h1` único, texto introdutório curto e **índice lateral/âncoras "Nesta página"**, que vira um bloco recolhível em telas pequenas.
+   - Conteúdo dividido em seções com `h2` e âncoras (`id`) com `scroll-margin-top`.
+   - Botão "Voltar ao topo" acessível.
+   - Links relacionados ("Veja também") no final.
+5. **Conteúdo sugerido** (ajuste conforme os prints; use texto fictício e plausível, marcado como exemplo em `src/data`):
+   - *Sobre o Governo:* quem governa (cards de autoridades com foto placeholder e `alt` útil), secretarias e órgãos (lista pesquisável/filtrável), organograma (versão **textual acessível**, nunca só imagem), agenda e canais de contato.
+   - *Sobre o Estado:* histórico, geografia, população e símbolos, regiões/cidades, dados em **tabela semântica** (`caption`, `th scope`), pontos turísticos e curiosidades.
+6. **Busca/filtro dentro da página** (ex.: filtrar secretarias) com `aria-live` e mensagem de "nenhum resultado" útil.
+7. **Estados de interface:** loading simulado (skeleton), vazio e erro, quando fizer sentido.
+
+## Requisitos de usabilidade (mapeie cada decisão a uma heurística de Nielsen)
+1. Visibilidade do status do sistema: página atual no menu, breadcrumb, feedback de filtro, estado de expandir/recolher.
+2. Correspondência com o mundo real: linguagem do cidadão, sem jargão ou siglas sem explicação (use `<abbr title>`).
+3. Controle e liberdade do usuário: botão voltar ao topo, fechar menus com Esc, links "Voltar", nada de abrir nova aba sem aviso.
+4. Consistência e padrões: mesmos componentes, cores, espaçamentos e rótulos da home; a mesma ação tem sempre o mesmo nome.
+5. Prevenção de erros: campos com rótulo claro, e filtros tolerantes (sem acento/maiúscula).
+6. Reconhecimento em vez de memorização: índice da página, breadcrumbs e menus sempre visíveis ou facilmente acessíveis.
+7. Flexibilidade e eficiência: âncoras, teclado, links de salto, busca interna.
+8. Design estético e minimalista: hierarquia visual clara, sem poluição, largura de leitura confortável (`max-w-prose` em textos longos).
+9. Ajuda a reconhecer e corrigir erros: página 404 e mensagem de filtro sem resultado com sugestões.
+10. Ajuda e documentação: texto de apoio contextual e link para "Fale com o governo" e acessibilidade.
+
+## Requisitos técnicos e de acessibilidade
+- WCAG 2.2 AA: contraste, alvos de toque ≥ 44px, foco visível, texto redimensionável até 200% sem perda, `lang="pt-BR"`.
+- Responsivo (mobile-first), sem rolagem horizontal da página.
+- Imagens: `alt` descritivo ou `alt=""` se decorativas; use gradientes/emoji/SVG inline como placeholder (**sem imagens remotas e sem copiar conteúdo ou marca dos sites originais**).
+- Sem `localStorage` obrigatório, sem bibliotecas além de `react-router-dom`.
+- Respeite a estrutura existente: componentes pequenos, dados em `src/data/`, tokens do Tailwind, sem CSS inline desnecessário.
+- Teste mental: Lighthouse acessibilidade ≥ 95, HTML válido no W3C, navegação completa só com teclado, leitura coerente em NVDA/VoiceOver.
+
+# FORMATO DA RESPOSTA
+1. **Tabela de rastreabilidade:** Problema (da minha análise) → Heurística → Solução implementada → Arquivo/componente.
+2. **Lista de arquivos** novos e modificados (alterar apenas o necessário).
+3. **Código completo de cada arquivo novo ou modificado**, em blocos separados com o caminho no título. Não envie trechos parciais nem "...resto igual".
+4. Comando para instalar a dependência: `npm install react-router-dom`.
+5. **Checklist de verificação manual** (teclado, leitor de tela, alto contraste, fonte 200%, mobile, tema escuro).
+6. Liste hipóteses assumidas e dúvidas. Se algo essencial faltar, faça no máximo 3 perguntas antes de codar.

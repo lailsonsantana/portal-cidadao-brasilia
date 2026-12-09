@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
+import { NavLink, useLocation } from 'react-router-dom'
 import Button from './Button'
 import { GOV_LINKS, MAIN_NAV } from '../data/content'
 
 export default function Header() {
   const [open, setOpen] = useState(false)
   const menuBtn = useRef(null)
+  const location = useLocation()
   const hoje = new Date().toLocaleDateString('pt-BR', { day: '2-digit', month: 'long', year: 'numeric' })
 
   // Fecha o menu com Esc e devolve o foco ao botão
@@ -35,13 +37,18 @@ export default function Header() {
             </svg>
           </button>
           <span className="h-10 w-px bg-line" aria-hidden="true" />
-          <a href="#" className="flex items-center gap-3" aria-label="Portal do Cidadão Expresso – início">
+          <NavLink
+            to="/"
+            end
+            className={({ isActive }) => `flex items-center gap-3 rounded-lg ${isActive ? 'ring-2 ring-brand ring-offset-2 ring-offset-card' : ''}`}
+            aria-label="Portal do Cidadão Expresso – início"
+          >
             <span className="grid place-items-center w-11 h-11 rounded-xl bg-brand text-card text-xl font-bold" aria-hidden="true">e</span>
             <span className="leading-tight">
               <span className="block text-xl font-bold text-brand">Brasília</span>
               <span className="block text-xs text-mute">Governo do Distrito Federal</span>
             </span>
-          </a>
+          </NavLink>
         </div>
         <div className="flex items-center gap-4">
           <p className="hidden md:block text-sm text-mute capitalize">{hoje}</p>
@@ -49,21 +56,53 @@ export default function Header() {
         </div>
       </div>
 
-      {open && (
-        <nav id="menu-opcoes" aria-label="Mais opções" className="bg-bg border-t border-line">
-          <ul className="max-w-6xl mx-auto px-4 py-4 grid gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
-            {GOV_LINKS.map(l => (
-              <li key={l}>
-                <a href="#" className="flex min-h-11 items-center rounded-lg px-3 py-2 text-brand hover:bg-soft hover:underline">{l}</a>
+      <nav id="menu-opcoes" aria-label="Mais opções" hidden={!open} className="bg-bg border-t border-line">
+        <ul className="max-w-6xl mx-auto px-4 py-4 grid gap-x-6 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
+          {GOV_LINKS.map(link => {
+            const target = new URL(link.to, window.location.href)
+            const matchesLocation = location.pathname === target.pathname && location.hash === target.hash
+            const current = location.pathname === target.pathname && (!target.hash || matchesLocation)
+            return (
+              <li key={link.label}>
+                <NavLink
+                  to={link.to}
+                  onClick={() => setOpen(false)}
+                  aria-current={current ? (target.hash ? 'location' : 'page') : 'false'}
+                  className={({ isActive }) =>
+                    `flex min-h-11 items-center rounded-lg px-3 py-2 text-brand hover:bg-soft hover:underline ${isActive && (target.hash ? matchesLocation : current) ? 'bg-soft font-semibold underline' : ''}`
+                  }
+                >
+                  {link.label}
+                </NavLink>
               </li>
-            ))}
-          </ul>
-        </nav>
-      )}
+            )
+          })}
+        </ul>
+      </nav>
 
       <nav id="menu-principal" aria-label="Principal" tabIndex="-1" className="bg-sun">
         <ul className="max-w-6xl mx-auto px-4 flex gap-1 overflow-x-auto whitespace-nowrap text-black font-medium">
-          {MAIN_NAV.map(n => <li key={n}><a href="#" className="block px-4 py-3 hover:bg-black/10">{n}</a></li>)}
+          {MAIN_NAV.map(item => {
+            const target = new URL(item.to, window.location.href)
+            const matchesLocation = location.pathname === target.pathname && location.hash === target.hash
+            const current = location.pathname === target.pathname && (!target.hash || matchesLocation)
+            return (
+              <li key={item.label}>
+                <NavLink
+                  to={item.to}
+                  onClick={() => setOpen(false)}
+                  end={item.to === '/sobre-o-estado' || item.to === '/sobre-o-governo'}
+                  aria-current={current ? (target.hash ? 'location' : 'page') : 'false'}
+                  className={({ isActive }) => {
+                    const active = isActive && (target.hash ? matchesLocation : current)
+                    return `flex min-h-11 items-center px-4 py-3 hover:bg-black/10 ${active ? 'bg-black/15 font-bold underline underline-offset-4' : ''}`
+                  }}
+                >
+                  {item.label}
+                </NavLink>
+              </li>
+            )
+          })}
         </ul>
       </nav>
     </header>

@@ -11,7 +11,23 @@ export const NEWS = [
 ]
 export const MONTHS = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro']
 export const WEEKDAYS = ['Dom','Seg','Ter','Qua','Qui','Sex','Sáb']
-export const GOV_LINKS = ['Sobre o governo','Código de ética','Transparência','Ouvidoria','Acesso à informação','Diário Oficial','Agência de notícias','Dados abertos','LGPD']
-export const MAIN_NAV = ['Sobre o estado','Sobre o governo','Serviços','Imprensa','Notícias']
+export const GOV_LINKS = [
+  { label: 'Sobre o governo', to: '/sobre-o-governo' },
+  { label: 'Código de ética', to: '/sobre-o-governo#etica' },
+  { label: 'Transparência', to: '/sobre-o-governo#transparencia' },
+  { label: 'Ouvidoria', to: '/sobre-o-governo#contato' },
+  { label: 'Acesso à informação', to: '/sobre-o-governo#acesso-informacao' },
+  { label: 'Diário Oficial', to: '/#diario' },
+  { label: 'Agência de notícias', to: '/#noticias' },
+  { label: 'Dados abertos', to: '/sobre-o-estado#dados' },
+  { label: 'Proteção de dados (Lei Geral de Proteção de Dados Pessoais)', to: '/sobre-o-governo#privacidade' },
+]
+export const MAIN_NAV = [
+  { label: 'Sobre o estado', to: '/sobre-o-estado' },
+  { label: 'Sobre o governo', to: '/sobre-o-governo' },
+  { label: 'Serviços', to: '/#servicos' },
+  { label: 'Imprensa', to: '/#diario' },
+  { label: 'Notícias', to: '/#noticias' },
+]
 export const FOOTER_SERVICES = ['SEI','Agenda DF','Saúde','IPTU/IPVA','Detran','Educação','Carta de serviços']
 export const FOOTER_CONTACT = ['Ouvidoria','Acesso à informação','Acessibilidade','Fale com o governo','Transparência']
