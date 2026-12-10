@@ -40,7 +40,7 @@ export default function Services() {
         </div>
         <button type="button" onClick={() => openExternalService({
           name: 'Catálogo de serviços do Distrito Federal',
-          url: 'https://www.df.gov.br/servicos/',
+          url: 'https://www.df.gov.br/category/servicos-2',
         })} className="ml-auto min-h-11 self-center text-brand underline">
           Ver todos os serviços
         </button>

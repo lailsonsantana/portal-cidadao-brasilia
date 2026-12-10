@@ -17,6 +17,8 @@ import NotFound from './components/NotFound'
 import GovernmentPage from './pages/GovernmentPage'
 import StatePage from './pages/StatePage'
 import ExternalServiceDialog from './components/ExternalServiceDialog'
+import BackToTopButton from './components/BackToTopButton'
+import SiteMapPage from './pages/SiteMapPage'
 
 function RouteEffects() {
   const { pathname, hash } = useLocation()
@@ -27,6 +29,7 @@ function RouteEffects() {
       '/': 'Portal do Cidadão Expresso',
       '/sobre-o-governo': 'Sobre o Governo',
       '/sobre-o-estado': 'Sobre o Estado',
+      '/mapa-do-site': 'Mapa do site',
     }[pathname] || 'Página não encontrada'
     document.title = `${title}${pathname === '/' ? '' : ' | Portal do Cidadão Expresso'}`
 
@@ -81,11 +84,13 @@ export default function App() {
     <HashRouter>
       <RouteEffects />
       <ExternalServiceDialog />
+      <BackToTopButton />
       <Routes>
         <Route path="/" element={<HomePage a11y={a11y} />} />
         <Route element={<Layout a11y={a11y} />}>
           <Route path="/sobre-o-governo" element={<GovernmentPage />} />
           <Route path="/sobre-o-estado" element={<StatePage />} />
+          <Route path="/mapa-do-site" element={<SiteMapPage />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

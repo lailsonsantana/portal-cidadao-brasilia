@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+
 export default function TopBar({ a11y }) {
   const btn = 'inline-flex min-h-11 items-center gap-1 rounded px-3 py-1 text-brand hover:bg-soft'
   return (
@@ -13,7 +15,7 @@ export default function TopBar({ a11y }) {
           <button className={btn} aria-pressed={a11y.contrast} onClick={a11y.toggleContrast}>
             <span aria-hidden="true">◐</span> Alto contraste
           </button>
-          <a href="#" className={btn + ' hidden sm:inline-flex'}>Mapa do site</a>
+          <Link to="/mapa-do-site" className={btn}>Mapa do site</Link>
         </div>
       </div>
     </aside>
