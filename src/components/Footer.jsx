@@ -44,7 +44,7 @@ export default function Footer() {
         </div>
       </div>
       <p className="border-t border-white/20 px-4 py-4 text-center text-sm">
-        © 2026 Governo do Distrito Federal · Brasília, capital de todos os brasileiros
+        Este não é o site oficial do Governo do Distrito Federal, apenas um redesign para fins acadêmicos.
       </p>
     </footer>
   )

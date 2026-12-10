@@ -7,7 +7,9 @@ const tabs = Object.keys(SERVICES)
 export default function Services() {
   const [tab, setTab] = useState('Cidadão')
   const [filter, setFilter] = useState('')
-  const list = SERVICES[tab].filter(([, n]) => n.toLowerCase().includes(filter.toLowerCase()))
+  const list = SERVICES[tab].filter(([, name]) => name.toLowerCase().includes(filter.toLowerCase()))
+  const openExternalService = ({ name, url }) =>
+    window.dispatchEvent(new CustomEvent('open-external-service', { detail: { name, url } }))
 
   const onKeyDown = e => {
     const i = tabs.indexOf(tab)
@@ -36,10 +38,17 @@ export default function Services() {
             </button>
           ))}
         </div>
-        <a href="#" className="ml-auto self-center text-brand underline">Ver todos os serviços</a>
+        <button type="button" onClick={() => openExternalService({
+          name: 'Catálogo de serviços do Distrito Federal',
+          url: 'https://www.df.gov.br/servicos/',
+        })} className="ml-auto min-h-11 self-center text-brand underline">
+          Ver todos os serviços
+        </button>
       </div>
       <div role="tabpanel" id="painel" aria-labelledby={'tab-' + tab} className="grid sm:grid-cols-2 gap-4">
-        {list.map(([icon, name]) => <ServiceCard key={name} icon={icon} name={name} />)}
+        {list.map(([icon, name, url]) => (
+          <ServiceCard key={name} icon={icon} name={name} url={url} onOpen={openExternalService} />
+        ))}
         {!list.length && <p className="text-mute">Nenhum serviço com esse nome neste perfil.</p>}
       </div>
       <label htmlFor="filtro" className="sr-only">Filtrar serviços do perfil</label>

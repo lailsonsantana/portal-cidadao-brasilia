@@ -31,6 +31,9 @@
   :root[data-contrast='on'] .glow { border-color: #fff; background: #000; }
   .skip { @apply absolute -left-[999px] focus:left-2 focus:top-2 focus:z-50 bg-sun text-black px-3 py-2 rounded-lg; }
 }
+  dialog[data-external-service]::backdrop {
+    background: rgb(14 24 25 / 72%);
+  }
 .vlibras-widget [vw-access-button],
 .vlibras-widget .vw-access-button {
   left: 0 !important;

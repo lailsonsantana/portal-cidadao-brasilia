@@ -16,6 +16,7 @@ import Layout from './components/Layout'
 import NotFound from './components/NotFound'
 import GovernmentPage from './pages/GovernmentPage'
 import StatePage from './pages/StatePage'
+import ExternalServiceDialog from './components/ExternalServiceDialog'
 
 function RouteEffects() {
   const { pathname, hash } = useLocation()
@@ -79,6 +80,7 @@ export default function App() {
   return (
     <HashRouter>
       <RouteEffects />
+      <ExternalServiceDialog />
       <Routes>
         <Route path="/" element={<HomePage a11y={a11y} />} />
         <Route element={<Layout a11y={a11y} />}>

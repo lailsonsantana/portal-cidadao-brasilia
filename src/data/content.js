@@ -1,8 +1,28 @@
 export const SERVICES = {
-  Servidor: [['💳','Contracheque'],['🗂️','Processos (SEI)'],['🏗️','Obras e contratos'],['🧾','Portal do servidor']],
-  Cidadão: [['🚗','Consultar veículo – IPVA e multas'],['🪪','Solicitar carteira de identidade'],['💧','Segunda via da conta de água'],['📅','Agendar atendimento presencial']],
-  Negócios: [['🏢','Abrir ou regularizar empresa'],['📄','Emitir nota fiscal'],['🧮','Consultar tributos'],['🤝','Licitações abertas']],
-  Turista: [['🗺️','Roteiros turísticos'],['🏛️','Museus e monumentos'],['🚌','Transporte público'],['🎭','Agenda cultural']],
+  Servidor: [
+    ['💳','Contracheque','https://www.gdfnet.df.gov.br/Autenticacao/Login?ReturnUrl=%2f'],
+    ['🗂️','Processos (SEI)','https://portalsei.df.gov.br/'],
+    ['🏗️','Obras e contratos','https://www.obras.df.gov.br/'],
+    ['🧾','Portal do servidor','https://www.gdfnet.df.gov.br/'],
+  ],
+  Cidadão: [
+    ['🚗','Consultar veículo – IPVA e multas','https://www.detran.df.gov.br/'],
+    ['🪪','Solicitar carteira de identidade','https://www.gov.br/pt-br/servicos/obter-a-carteira-de-identidade'],
+    ['💧','Segunda via da conta de água','https://www.caesb.df.gov.br/'],
+    ['📅','Agendar atendimento presencial','https://www.saude.df.gov.br/'],
+  ],
+  Negócios: [
+    ['🏢','Abrir ou regularizar empresa','https://www.gov.br/empresas-e-negocios/pt-br/redesim/abrir-cnpj'],
+    ['📄','Emitir nota fiscal','https://www.gov.br/nfse/pt-br'],
+    ['🧮','Consultar tributos','https://www.fazenda.df.gov.br/'],
+    ['🤝','Licitações abertas','https://pncp.gov.br/app/editais'],
+  ],
+  Turista: [
+    ['🗺️','Roteiros turísticos','https://turismo.df.gov.br/'],
+    ['🏛️','Museus e monumentos','https://www.cultura.df.gov.br/'],
+    ['🚌','Transporte público','https://www.metro.df.gov.br/'],
+    ['🎭','Agenda cultural','https://www.cultura.df.gov.br/'],
+  ],
 }
 export const NEWS = [
   { title:'Escola rural de Planaltina ganha acesso pavimentado', date:'05/12/2026', gradient:'from-emerald-700 to-teal-900' },

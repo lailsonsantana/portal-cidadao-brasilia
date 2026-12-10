@@ -32,8 +32,13 @@ export default function Hero({ query, setQuery, results }) {
         <div aria-live="polite" className="mt-4 max-w-3xl mx-auto text-left">
           {query && (results.length ? (
             <ul className="bg-card border border-line rounded-2xl divide-y divide-line">
-              {results.map(([icon, name]) => (
-                <li key={name}><a href="#" className="flex gap-3 px-4 py-3 hover:bg-soft"><span aria-hidden="true">{icon}</span>{name}</a></li>
+              {results.map(([icon, name, url]) => (
+                <li key={name}>
+                  <button type="button" className="flex w-full gap-3 px-4 py-3 text-left hover:bg-soft"
+                    onClick={() => window.dispatchEvent(new CustomEvent('open-external-service', { detail: { name, url } }))}>
+                    <span aria-hidden="true">{icon}</span>{name}<span className="ml-auto text-mute" aria-hidden="true">↗</span>
+                  </button>
+                </li>
               ))}
             </ul>
           ) : (
