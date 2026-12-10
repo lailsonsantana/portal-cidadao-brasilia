@@ -35,16 +35,24 @@ function RouteEffects() {
 
     const previous = previousLocation.current
     previousLocation.current = { pathname, hash }
+    const target = hash ? document.getElementById(hash.slice(1)) : null
+    const focusTarget = () => {
+      if (target && (target.tabIndex >= 0 || target.hasAttribute('tabindex') || target.matches('a,button,input,select,textarea'))) {
+        target.focus({ preventScroll: true })
+      }
+    }
+
     if (previous && previous.pathname !== pathname) {
       const main = document.querySelector('#conteudo')
       const heading = main?.querySelector('h1')
-      if (heading?.hasAttribute('tabindex')) heading.focus({ preventScroll: true })
+      if (target) focusTarget()
+      else if (heading?.hasAttribute('tabindex')) heading.focus({ preventScroll: true })
       else main?.focus({ preventScroll: true })
-      const target = hash ? document.getElementById(hash.slice(1)) : null
       if (target) target.scrollIntoView({ behavior: 'auto' })
       else window.scrollTo({ top: 0, behavior: 'auto' })
     } else if (hash && (!previous || previous.hash !== hash)) {
-      document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'auto' })
+      focusTarget()
+      target?.scrollIntoView({ behavior: 'auto' })
     }
   }, [pathname, hash])
 

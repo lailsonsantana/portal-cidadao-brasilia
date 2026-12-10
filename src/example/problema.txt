@@ -1,0 +1,12 @@
+O atributo user-scalable=no ou maximum-scale inferior a 5 no meta viewport impede que o navegador amplie a página. Usuários com baixa visão dependem do zoom do navegador (até 200%) para leitura. Esta regra é detectada pelo axe-core no modo dinâmico (Playwright).
+
+Código Problemático— seletor: meta[name="viewport"]
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+
+Usuários de leitor de tela navegam por landmarks (regiões) para pular blocos de conteúdo. Todo conteúdo visível deve estar dentro de um landmark (main, nav, header, footer, aside, section com label).
+
+Código Problemático— seletor: .-m-px
+Recorte da página com o elemento contornado em vermelho
+<a data-testid="geistcn/skip-nav-lin..." class="fixed -m-px overflow..." href="#geist-skip-nav" tabindex="0">
+
+O eMAG 3.1 recomenda a implementação de accesskeys padronizados para facilitar a navegação por teclado. A padronização permite que usuários com deficiência motora que já conhecem os atalhos padrão possam navegar de forma consistente entre sites. Os accesskeys padrão eMAG: 1 = conteúdo principal, 2 = menu, 3 = rodapé, 4 = busca. Atalhos de teclado reduzem drasticamente o tempo de navegação para usuários sem mouse.

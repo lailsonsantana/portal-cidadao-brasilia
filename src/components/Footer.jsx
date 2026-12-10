@@ -15,7 +15,7 @@ function LinkColumn({ title, links }) {
 export default function Footer() {
   const pill = 'flex min-h-11 items-center justify-center rounded-full border border-white/50 px-2 py-1 text-center'
   return (
-    <footer className="bg-brand2 text-white">
+    <footer id="rodape" tabIndex="-1" className="bg-brand2 text-white">
       <div className="max-w-6xl mx-auto px-4">
         <div className="flex flex-col gap-6 border-b border-white/20 py-8 sm:flex-row sm:items-center sm:justify-between">
           <div>
